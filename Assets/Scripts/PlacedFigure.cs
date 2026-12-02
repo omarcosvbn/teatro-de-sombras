@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // A figure (or scenery image) that has been dropped on the stage. Unlocked figures can be dragged with one
@@ -103,6 +104,8 @@ public sealed class PlacedFigure : MonoBehaviour, IPointerDownHandler, IPointerU
         if (stageArea == null)
             return;
 
+        DropLostFingers();
+
         if (pointers.Count == 0)
             ignoreNextTap = false;
 
@@ -115,6 +118,14 @@ public sealed class PlacedFigure : MonoBehaviour, IPointerDownHandler, IPointerU
 
     public void OnPointerUp(PointerEventData eventData) {
         pointers.Remove(eventData.pointerId);
+
+        // The dragging finger lifted. This is handled here and not only in OnEndDrag: the finger left over
+        // from a pinch may never have started a drag of its own, and then OnEndDrag never comes for it.
+        if (eventData.pointerId == dragPointerId) {
+            dragPointerId = NoPointer;
+            DeleteIfOffStage();
+            return;
+        }
 
         if (!pinching || (eventData.pointerId != pinchPointerA && eventData.pointerId != pinchPointerB))
             return;
@@ -187,6 +198,35 @@ public sealed class PlacedFigure : MonoBehaviour, IPointerDownHandler, IPointerU
 
         dragPointerId = NoPointer;
         DeleteIfOffStage();
+    }
+
+    // Windows sometimes ends a touch without the UI getting a pointer-up for it (a cancelled touch). That
+    // finger would stay in the list forever: the next finger would start a pinch with it, and the figure
+    // would wait for it to lift. When a new finger goes down and fewer fingers are on the screen than this
+    // figure thinks, the ones it is tracking are stale, so it starts over.
+    private void DropLostFingers() {
+        if (pointers.Count == 0)
+            return;
+
+        Touchscreen touchscreen = Touchscreen.current;
+
+        if (touchscreen == null)
+            return;
+
+        int touching = 0;
+
+        foreach (var touch in touchscreen.touches) {
+            if (touch.press.isPressed)
+                touching++;
+        }
+
+        // The finger going down now is one of them.
+        if (pointers.Count < touching)
+            return;
+
+        pointers.Clear();
+        pinching = false;
+        dragPointerId = NoPointer;
     }
 
     private bool TryGetStagePoint(Vector2 screenPoint, out Vector2 point) {

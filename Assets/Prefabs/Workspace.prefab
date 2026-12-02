@@ -358,7 +358,7 @@ GameObject:
   - component: {fileID: 733101909238200564}
   - component: {fileID: 4189730231241667894}
   - component: {fileID: 676810398131951064}
-  - component: {fileID: 7435210101388098861}
+  - component: {fileID: 1033881064314242256}
   m_Layer: 5
   m_Name: Stage
   m_TagString: Untagged
@@ -424,6 +424,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1033881064314242256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501490528940491544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Mask
+  m_ShowMaskGraphic: 1
 --- !u!1 &930795854437305631
 GameObject:
   m_ObjectHideFlags: 0
@@ -1596,12 +1609,19 @@ MonoBehaviour:
   libraryContent: {fileID: 4492995392504526871}
   libraryItemPrefab: {fileID: 5001762342291924943, guid: dbfecef241a7487ebb20996797b797f2, type: 3}
   figureImages:
+  - {fileID: -855298285791758126, guid: 33231bb9bc3dd0543b0e6319d897c35f, type: 3}
+  - {fileID: 6937817954938267909, guid: f028f9de67def5d45ab8b00e536fd09e, type: 3}
+  - {fileID: -6470460504253458178, guid: 9b3682e6e0254914d9d42494c4aea39b, type: 3}
+  - {fileID: -4178046375966092550, guid: 28cc1b21055e1f4469fc53f35be72511, type: 3}
+  - {fileID: 4130640169021434097, guid: e258e2722f6a7ff4d94cab4beac8af1f, type: 3}
+  - {fileID: 3465286685962602723, guid: 8ff73d82d91b8da408f1f1aad2161046, type: 3}
   - {fileID: 4821499735090501366, guid: cd41b55baaa68f744b0b01cdaf169300, type: 3}
   - {fileID: 1295375760118286184, guid: e26108611bfb1a547bed935ecf63457a, type: 3}
   - {fileID: 2279782638394876534, guid: 13962fb40be93ee4e9731f2188d917b2, type: 3}
   - {fileID: -5106396533832540882, guid: 27f656993d9303d4e9bcfb011bab944b, type: 3}
   scenarioImages:
   - {fileID: 7932994353553439465, guid: 17e707b02d7c3424b818f09691aae178, type: 3}
+  - {fileID: -1343518637512107228, guid: ba4fc85e95152334c8414033cd74e472, type: 3}
   - {fileID: 2152435787208944178, guid: f84c39172f0ccf24fb10807826b35702, type: 3}
   - {fileID: -8966297235279745274, guid: eadaf1477f3552143be0a96c8bf24c60, type: 3}
   - {fileID: -1499900109277536864, guid: 5a8c08ed6dd4db74298a704a7ba054b6, type: 3}
@@ -1930,7 +1950,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2890453049619764667}
-  - component: {fileID: 3752330475239963936}
   - component: {fileID: 6222321770556936129}
   m_Layer: 5
   m_Name: Lights
@@ -1958,20 +1977,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3752330475239963936
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3318494441880904314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
 --- !u!114 &6222321770556936129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5871,17 +5876,3 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7435210101388098861
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 501490528940491544}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
-  m_Padding: {x: 0, y: 0, z: 0, w: 0}
-  m_Softness: {x: 0, y: 0}
